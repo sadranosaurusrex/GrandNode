@@ -1,7 +1,6 @@
 # GrandNode (Development Workspace)
 
 Personal development and learning workspace based on the open-source **GrandNode** e-commerce platform.
-محیط توسعه و یادگیری شخصی مبتنی بر پلتفرم فروشگاه‌ساز متن‌باز **GrandNode**.
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?logo=csharp&logoColor=white)
 ![.NET Core](https://img.shields.io/badge/.NET%20Core-3.1-512BD4?logo=dotnet&logoColor=white)
@@ -9,11 +8,7 @@ Personal development and learning workspace based on the open-source **GrandNode
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)
 
-[English](#english) · [فارسی](#persian)
-
 ---
-
-<a id="english"></a>
 
 ## English
 
@@ -109,121 +104,6 @@ For the upstream pre-built images, refer to the official GrandNode docs (`grandn
 
 - **Upstream Project:** [GrandNode](https://github.com/grandnode/grandnode) — Copyright © UNIT-SOFT Sp. z o.o. ([grandnode.com](https://grandnode.com/)).
 - **License:** Distributed under the **GNU General Public License v3.0 (GPL-3.0)**, matching the upstream GrandNode license (GitHub's automated license detector reports `NOASSERTION` for this repo). See the [upstream GPL-3.0 LICENSE](https://github.com/grandnode/grandnode/blob/develop/LICENSE).
-
----
-
-<a id="persian"></a>
-
-<div dir="rtl">
-
-## فارسی
-
-### معرفی پروژه
-
-> **توضیح درباره مالکیت و منبع اصلی:** این مخزن توسط `@sadranosaurusrex` از صفر نوشته **نشده است**. این پروژه یک محیط شخصی برای بررسی، یادگیری و شخصی‌سازی بر پایه پلتفرم فروشگاه‌ساز متن‌باز [GrandNode](https://github.com/grandnode/grandnode) است (حق نشر © UNIT-SOFT Sp. z o.o.، [grandnode.com](https://grandnode.com/)).
-
-GrandNode یک پلتفرم تجارت الکترونیک چندسکویی، متن‌باز و مناسب محیط‌های ابری است که بر پایه ASP.NET Core و MongoDB ساخته شده است. در این مخزن، کدبیس چندلایه اصلی حفظ شده و آزمایش‌هایی روی مدل‌سازی دامنه، ذخیره در پایگاه داده و نمایش در فرانت‌اند انجام گرفته است.
-
-**آزمایش‌ها و تغییرات انجام‌شده در این محیط (بر اساس تاریخچه کامیت‌ها):**
-- افزودن فیلد سفارشی `Test` به موجودیت محصول (Product)، ذخیره‌سازی آن در پایگاه داده و نمایش آن در بخش کاربری فروشگاه.
-- ایجاد یک موجودیت دامنه جدید به نام `gallery`.
-
-### ویژگی‌های کلیدی (پلتفرم اصلی)
-
-- هسته و فروشگاه‌ساز چندسکویی مبتنی بر ASP.NET Core (`.NET Core 3.1`).
-- ذخیره‌سازی سندمحور با MongoDB (پکیج `MongoDB.Driver` نسخه `2.30.0` در `Grand.Domain`).
-- معماری ماژولار افزونه‌ها (Plugins) برای پرداخت، ارسال، مالیات، نرخ ارز، احراز هویت خارجی، تخفیف‌ها و ویجت‌ها.
-- لایه API مبتنی بر CQRS در `Grand.Api` با استفاده از MediatR، OData و مستندسازی Swagger/OpenAPI.
-- پشتیبانی از کش و حفاظت داده با Redis، لاگینگ با Serilog، ابزارهای AutoMapper و FluentValidation، ذخیره‌سازی ابری AWS S3 و Azure Blob و تولید PDF.
-
-### ساختار پروژه
-
-<div dir="ltr">
-
-```text
-GrandNode/
-├── Grand.Domain/        # موجودیت‌های دامنه، درایور MongoDB و قالب‌بندی DotLiquid
-├── Grand.Core/          # زیرساخت هسته (MediatR، AutoMapper، FluentValidation، Redis، Serilog، JWT)
-├── Grand.Services/      # سرویس‌های کسب‌وکار (ایمیل، ذخیره‌سازی، پردازش تصویر، اکسل، GeoIP، PDF)
-├── Grand.Framework/     # لایه فریمورک ASP.NET Core MVC/Razor، بررسی سلامت، هدرهای امنیتی و PWA
-├── Grand.Api/           # لایه API بر پایه OData/REST با هندلرهای CQRS و Swagger
-├── Grand.Web/           # اپلیکیشن وب اصلی (فروشگاه، پنل مدیریت، Dockerfile و فایل‌های استاتیک)
-├── Plugins/             # افزونه‌های ماژولار (پرداخت، ارسال، مالیات، احراز هویت، نرخ ارز، ویجت‌ها)
-├── Dockerfile           # فایل Docker ساخت پروژه در ریشه
-└── GrandNode.sln        # فایل Solution
-```
-
-</div>
-
-### پشته فناوری
-
-| لایه | فناوری‌ها |
-| --- | --- |
-| زمان اجرا و زبان | C#، `.NET Core 3.1` (`netcoreapp3.1`)، ASP.NET Core |
-| پایگاه داده و کش | MongoDB (`MongoDB.Driver` 2.30.0)، Redis (`StackExchange.Redis`) |
-| API و پیام‌رسانی | OData 7.5، Swashbuckle/Swagger 5.6، MediatR 9.0، احراز هویت JWT |
-| نگاشت و اعتبارسنجی | AutoMapper 10.1، FluentValidation 9.3، DotLiquid 2.3 |
-| سرویس‌ها و رسانه | MailKit، SkiaSharp، NPOI، Wkhtmltopdf.NetCore، MaxMind.GeoIP2، AWS S3، Azure Blob Storage |
-| فرانت‌اند | Razor Views (HTML)، CSS / Less، JavaScript |
-| مشاهده‌پذیری و وب | Serilog، MiniProfiler، WebMarkupMin، HealthChecks.MongoDb، SecurityHeaders، PWA |
-| کانتینرسازی | Docker |
-
-> **نکته:** تمام فایل‌های `.csproj` بررسی‌شده نسخه `netcoreapp3.1` را هدف می‌گیرند که یک نسخه منقضی‌شده (EOL) از `.NET Core` است و از نسخه اصلی GrandNode حفظ شده است.
-
-### پیش‌نیازها و شروع به کار
-
-#### پیش‌نیازها
-
-- [SDK نسخه .NET Core 3.1](https://dotnet.microsoft.com/download/dotnet/3.1)
-- [MongoDB نسخه 4.0 یا بالاتر](https://www.mongodb.com/)
-- اختیاری: [Docker](https://www.docker.com/)
-
-#### روش اول: اجرا به صورت محلی با .NET CLI
-
-<div dir="ltr">
-
-```bash
-git clone https://github.com/sadranosaurusrex/GrandNode.git
-cd GrandNode
-
-# بازیابی پکیج‌های Solution
-dotnet restore GrandNode.sln
-
-# بیلد افزونه‌های مورد نیاز و اجرای پروژه وب
-dotnet run --project Grand.Web
-```
-
-</div>
-
-در ویندوز می‌توانید فایل `GrandNode.sln` را در Visual Studio 2019+ باز کرده، پروژه‌های `Plugins` را بیلد و سپس `Grand.Web` را اجرا کنید.
-
-#### روش دوم: اجرا با Docker
-
-برای ساخت و اجرای محلی `Grand.Web` با استفاده از `Grand.Web/Dockerfile` در کنار کانتینر MongoDB:
-
-<div dir="ltr">
-
-```bash
-# راه‌اندازی MongoDB
-docker run -d -p 127.0.0.1:27017:27017 --name mongodb mongo
-
-# ساخت ایمیج Grand.Web
-docker build -f Grand.Web/Dockerfile -t grandnode-local .
-
-# اجرای Grand.Web متصل به MongoDB
-docker run -d -p 8080:80 --name grandnode --link mongodb:mongo grandnode-local
-```
-
-</div>
-
-برای استفاده از ایمیج‌های آماده پروژه اصلی، می‌توانید به مستندات رسمی GrandNode (`grandnode/grandnode:<version>` یا `grandnode/develop`) مراجعه کنید.
-
-### اعتبار و مجوز
-
-- **پروژه اصلی:** [GrandNode](https://github.com/grandnode/grandnode) — حق نشر © UNIT-SOFT Sp. z o.o. ([grandnode.com](https://grandnode.com/)).
-- **مجوز:** تحت مجوز **GNU General Public License v3.0 (GPL-3.0)** منطبق با مخزن اصلی GrandNode (تشخیص‌دهنده خودکار گیت‌هاب مقدار `NOASSERTION` را نمایش می‌دهد). متن مجوز در [مخزن اصلی GrandNode](https://github.com/grandnode/grandnode/blob/develop/LICENSE) قابل مشاهده است.
-
-</div>
 
 ---
 
