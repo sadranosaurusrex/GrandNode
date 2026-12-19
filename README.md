@@ -1,213 +1,232 @@
-[![Build
-status](https://ci.appveyor.com/api/projects/status/ox0qebg3wv3dp30e/branch/develop?svg=true)](https://ci.appveyor.com/project/KrzysztofPajak/grandnode/branch/develop) [![Build Status](https://travis-ci.org/grandnode/grandnode.svg?branch=develop)](https://travis-ci.org/grandnode/grandnode)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/acbd143050984c1983d7cb0bd10b3472)](https://www.codacy.com/app/grandnode/grandnode?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=grandnode/grandnode&amp;utm_campaign=Badge_Grade)
-![Github All Releases](https://img.shields.io/github/downloads/grandnode/grandnode/total.svg) [![Demo](https://img.shields.io/badge/DEMO-HERE-green.svg)](https://demo.grandnode.com/)
+# GrandNode (Development Workspace)
 
-<br />
-<p align="center">
-  <a href="https://grandnode.com/">
-    <img src="https://grandnode.com/content/images/uploaded/Blog/githubnew1.jpg" alt="Logo">
-  </a>
+Personal development and learning workspace based on the open-source **GrandNode** e-commerce platform.
+محیط توسعه و یادگیری شخصی مبتنی بر پلتفرم فروشگاه‌ساز متن‌باز **GrandNode**.
 
-  <h1 align="center">GrandNode</h1>
+![C#](https://img.shields.io/badge/C%23-512BD4?logo=csharp&logoColor=white)
+![.NET Core](https://img.shields.io/badge/.NET%20Core-3.1-512BD4?logo=dotnet&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4.0%2B-47A248?logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)
 
-  <p align="center">
-    Cloud friendly, All-in-One, Open-Source, Free e-Commerce Platform 
-    <br />
-    <a href="https://grandnode.com/?utm_source=github&utm_medium=link&utm_campaign=readme"><strong>Explore the project »</strong></a>
-    <br />
-    <br />
-    <a href="https://demo.grandnode.com/?utm_source=github&utm_medium=link&utm_campaign=readme">View Demo</a>
-    ·
-    <a href="https://github.com/grandnode/grandnode/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/grandnode/grandnode/issues">Request Feature</a>
-    ·
-    <a href="https://grandnode.com/boards/?utm_source=github&utm_medium=link&utm_campaign=readme">Visit forum</a>
-    ·
-    <a href="https://grandnode.com/grandnode-themes/?utm_source=github&utm_medium=link&utm_campaign=readme">Premium Themes</a>
-    ·
-    <a href="https://grandnode.com/extensions/?utm_source=github&utm_medium=link&utm_campaign=readme">Integrations & Plugins</a>
-    ·
-    <a href="https://grandnode.com/premium-support-packages/?utm_source=github&utm_medium=link&utm_campaign=readme">Premium support</a>
-  </p>
-</p>
+[English](#english) · [فارسی](#persian)
 
+---
 
+<a id="english"></a>
 
-<!-- TABLE OF CONTENTS -->
-## Table of Contents
+## English
 
-* [Why GrandNode?](#about-the-project)
-  * [Technology Stack](#built-with)
-* [Getting Started](#getting-started)
-  * [Prerequisites](#prerequisites)
-  * [Installation](#installation)
-  * [Online demo](#online-demo)
-* [Awesome projects](#Awesome-projects)
-* [Roadmap](#roadmap)
-* [Contributing](#contributing)
-* [License](#license)
+### Overview
 
+> **Attribution Notice:** This repository is **not** authored from scratch by `@sadranosaurusrex`. It is a personal exploration, customization, and learning workspace based on the open-source [GrandNode](https://github.com/grandnode/grandnode) e-commerce platform (Copyright © UNIT-SOFT Sp. z o.o., [grandnode.com](https://grandnode.com/)).
 
+GrandNode is a cross-platform, cloud-friendly, open-source e-commerce platform built on ASP.NET Core and MongoDB. This repository keeps the multi-layer GrandNode codebase intact while experimenting with domain modeling, database persistence, and storefront changes.
 
-## About The Project
+**Custom Experiments in This Workspace** (from repository commit history):
+- Added a custom `Test` field to the Product entity, persisted it to the database, and rendered it on the storefront.
+- Created a new `gallery` domain entity.
 
-![GithHub Header](https://grandnode.com/content/images/uploaded/Blog/gitbanner.jpg)
+### Key Features (Upstream Platform)
 
-GrandNode is an e-commerce platform for developing online stores. It gives you possibility to create highly advanced, good-looking online stores which have unlimited power of customization. 
+- Cross-platform e-commerce backend and storefront built with ASP.NET Core (`.NET Core 3.1`).
+- Document-oriented storage powered by MongoDB (`MongoDB.Driver` 2.30.0 in `Grand.Domain`).
+- Modular plugin architecture for payments, shipping, tax, exchange rates, external auth, discount requirements, and widgets.
+- CQRS-style API layer (`Grand.Api`) using MediatR, OData, and Swagger/OpenAPI documentation.
+- Support for Redis caching/data protection, Serilog logging, AutoMapper, FluentValidation, AWS S3, Azure Blob Storage, and PDF generation.
 
-### The store owner challenges
+### Project Structure
 
-GrandNode was designed to solve the most important business challenges from the world of digital shopping. The goal for us is to provide the platform with:
-* The high performance front-end, rendered within miliseconds,
-* The high performance application to handle temporary and permanent traffic overloads,
-* Highly advanced e-commerce platform with unlimited possibilities of integration with existing third-party softwares
-* Fast development with modern codebase
-* Scalable e-commerce platform to grow with the business
-
-
-### Built With
-
-![Technology Stack](https://grandnode.com/content/images/uploaded/Blog/technologystack1.JPG)
-
-
-<!-- GETTING STARTED -->
-## Getting Started
-
-To get a local copy up and running follow these simple steps.
-
-### Prerequisites
-
-GrandNode requires .NET Core 3.1, MongoDB 4.0+, and OS-specific dependency tools. 
-
-### Installation
-
-GrandNode can be installed in a few different ways. Note: The develop branch is the development version of GrandNode and it may be unstable. To use the
-latest stable version, download it from the Releases page or switch to a release branch. 
-
-* Docker 
-```
-docker run -d -p 127.0.0.1:27017:27017 --name mongodb mongo 
-docker run -d -p 80:80 --name grandnode --link mongodb:mongo grandnode/develop
-``` 
-If you want to download the latest stable version of GrandNode please use the following command, where x.xx is a number of GrandNode release: 
-```
-docker pull grandnode/grandnode:x.xx 
+```text
+GrandNode/
+├── Grand.Domain/        # Domain entities, MongoDB driver & DotLiquid templating
+├── Grand.Core/          # Core infrastructure (MediatR, AutoMapper, FluentValidation, Redis, Serilog, JWT)
+├── Grand.Services/      # Business services (email, storage, image processing, Excel, GeoIP, PDF)
+├── Grand.Framework/     # ASP.NET Core MVC/Razor framework layer, health checks, security headers, PWA
+├── Grand.Api/           # OData / REST API with CQRS command handlers (Catalog, Common, Customers) & Swagger
+├── Grand.Web/           # Main web application (storefront, admin panel, Dockerfile, static assets)
+├── Plugins/             # Modular plugins (payments, shipping, tax, auth, exchange rates, widgets)
+├── Dockerfile           # Root multi-project build Dockerfile
+└── GrandNode.sln        # Solution file
 ```
 
-* Open locally with VS2019+
+### Tech Stack
 
-Run the project in the Visual Studio 2019+, extract the source code package downloaded from Releases tab to a folder. Enter the extracted folder and double-click the GrandNode.sln solution file. Select the Plugins project, rebuild it, then select the GrandNode.Web project.
+| Layer | Technologies |
+| --- | --- |
+| Runtime & Language | C#, .NET Core 3.1 (`netcoreapp3.1`), ASP.NET Core |
+| Database & Caching | MongoDB (`MongoDB.Driver` 2.30.0), Redis (`StackExchange.Redis`) |
+| API & Messaging | OData 7.5, Swashbuckle/Swagger 5.6, MediatR 9.0, JWT Bearer Auth |
+| Mapping & Validation | AutoMapper 10.1, FluentValidation 9.3, DotLiquid 2.3 |
+| Services & Media | MailKit, SkiaSharp, NPOI, Wkhtmltopdf.NetCore, MaxMind.GeoIP2, AWS S3, Azure Blob Storage |
+| Frontend | Razor Views (HTML), CSS / Less, JavaScript |
+| Observability & Web | Serilog, MiniProfiler, WebMarkupMin, HealthChecks.MongoDb, SecurityHeaders, PWA |
+| Containerization | Docker |
 
-* Host on Linux server 
+> **Note:** All inspected `.csproj` files target `netcoreapp3.1`, which is an end-of-life .NET Core version preserved from the upstream GrandNode release this workspace is based on.
 
-Before you start - please install, configure the nginx server, .NET Core 3.1+ and MongoDB 4.0+
-```
-mkdir ~/source
-cd ~/source
-git clone - b x.xx https://github.com/grandnode/grandnode.git
-```
-```
-cd ~/source/grandnode
+### Prerequisites & Getting Started
+
+#### Prerequisites
+
+- [.NET Core 3.1 SDK](https://dotnet.microsoft.com/download/dotnet/3.1)
+- [MongoDB 4.0+](https://www.mongodb.com/)
+- Optional: [Docker](https://www.docker.com/)
+
+#### Option 1: Run Locally with .NET CLI
+
+```bash
+git clone https://github.com/sadranosaurusrex/GrandNode.git
+cd GrandNode
+
+# Restore solution packages
 dotnet restore GrandNode.sln
+
+# Build plugins (as needed) and run the web host
+dotnet run --project Grand.Web
 ```
-Now it's time to rebuild all of our plugins and publish application (command is pretty long because we've combined all commands in a single line, to ease up your work):
+
+On Windows, you can also open `GrandNode.sln` in Visual Studio 2019+, rebuild the `Plugins` projects, and run `Grand.Web`.
+
+#### Option 2: Run with Docker
+
+To build and run `Grand.Web` locally from `Grand.Web/Dockerfile` alongside a MongoDB container:
+
+```bash
+# Start MongoDB
+docker run -d -p 127.0.0.1:27017:27017 --name mongodb mongo
+
+# Build Grand.Web image
+docker build -f Grand.Web/Dockerfile -t grandnode-local .
+
+# Run Grand.Web linked to MongoDB
+docker run -d -p 8080:80 --name grandnode --link mongodb:mongo grandnode-local
 ```
-sudo dotnet build Plugins/Grand.Plugin.DiscountRequirements.Standard && sudo dotnet build Plugins/Grand.Plugin.ExchangeRate.McExchange && sudo dotnet build Plugins/Grand.Plugin.ExternalAuth.Facebook && sudo dotnet build Plugins/Grand.Plugin.Payments.CashOnDelivery && sudo dotnet build Plugins/Grand.Plugin.Payments.BrainTree && sudo dotnet build Plugins/Grand.Plugin.ExternalAuth.Google && sudo dotnet build Plugins/Grand.Plugin.Payments.PayPalStandard && sudo dotnet build Plugins/Grand.Plugin.Shipping.ByWeight && sudo dotnet build Plugins/Grand.Plugin.Shipping.FixedRateShipping && sudo dotnet build Plugins/Grand.Plugin.Shipping.ShippingPoint && sudo dotnet build Plugins/Grand.Plugin.Tax.CountryStateZip && sudo dotnet build Plugins/Grand.Plugin.Tax.FixedRate && sudo dotnet build Plugins/Grand.Plugin.Widgets.FacebookPixel && sudo dotnet build Plugins/Grand.Plugin.Widgets.GoogleAnalytics && sudo dotnet build Plugins/Grand.Plugin.Widgets.Slider && sudo dotnet publish Grand.Web -c Release -o /var/webapps/grandnode
+
+For the upstream pre-built images, refer to the official GrandNode docs (`grandnode/grandnode:<version>` or `grandnode/develop`).
+
+### Credits & License
+
+- **Upstream Project:** [GrandNode](https://github.com/grandnode/grandnode) — Copyright © UNIT-SOFT Sp. z o.o. ([grandnode.com](https://grandnode.com/)).
+- **License:** Distributed under the **GNU General Public License v3.0 (GPL-3.0)**, matching the upstream GrandNode license (GitHub's automated license detector reports `NOASSERTION` for this repo). See the [upstream GPL-3.0 LICENSE](https://github.com/grandnode/grandnode/blob/develop/LICENSE).
+
+---
+
+<a id="persian"></a>
+
+<div dir="rtl">
+
+## فارسی
+
+### معرفی پروژه
+
+> **توضیح درباره مالکیت و منبع اصلی:** این مخزن توسط `@sadranosaurusrex` از صفر نوشته **نشده است**. این پروژه یک محیط شخصی برای بررسی، یادگیری و شخصی‌سازی بر پایه پلتفرم فروشگاه‌ساز متن‌باز [GrandNode](https://github.com/grandnode/grandnode) است (حق نشر © UNIT-SOFT Sp. z o.o.، [grandnode.com](https://grandnode.com/)).
+
+GrandNode یک پلتفرم تجارت الکترونیک چندسکویی، متن‌باز و مناسب محیط‌های ابری است که بر پایه ASP.NET Core و MongoDB ساخته شده است. در این مخزن، کدبیس چندلایه اصلی حفظ شده و آزمایش‌هایی روی مدل‌سازی دامنه، ذخیره در پایگاه داده و نمایش در فرانت‌اند انجام گرفته است.
+
+**آزمایش‌ها و تغییرات انجام‌شده در این محیط (بر اساس تاریخچه کامیت‌ها):**
+- افزودن فیلد سفارشی `Test` به موجودیت محصول (Product)، ذخیره‌سازی آن در پایگاه داده و نمایش آن در بخش کاربری فروشگاه.
+- ایجاد یک موجودیت دامنه جدید به نام `gallery`.
+
+### ویژگی‌های کلیدی (پلتفرم اصلی)
+
+- هسته و فروشگاه‌ساز چندسکویی مبتنی بر ASP.NET Core (`.NET Core 3.1`).
+- ذخیره‌سازی سندمحور با MongoDB (پکیج `MongoDB.Driver` نسخه `2.30.0` در `Grand.Domain`).
+- معماری ماژولار افزونه‌ها (Plugins) برای پرداخت، ارسال، مالیات، نرخ ارز، احراز هویت خارجی، تخفیف‌ها و ویجت‌ها.
+- لایه API مبتنی بر CQRS در `Grand.Api` با استفاده از MediatR، OData و مستندسازی Swagger/OpenAPI.
+- پشتیبانی از کش و حفاظت داده با Redis، لاگینگ با Serilog، ابزارهای AutoMapper و FluentValidation، ذخیره‌سازی ابری AWS S3 و Azure Blob و تولید PDF.
+
+### ساختار پروژه
+
+<div dir="ltr">
+
+```text
+GrandNode/
+├── Grand.Domain/        # موجودیت‌های دامنه، درایور MongoDB و قالب‌بندی DotLiquid
+├── Grand.Core/          # زیرساخت هسته (MediatR، AutoMapper، FluentValidation، Redis، Serilog، JWT)
+├── Grand.Services/      # سرویس‌های کسب‌وکار (ایمیل، ذخیره‌سازی، پردازش تصویر، اکسل، GeoIP، PDF)
+├── Grand.Framework/     # لایه فریمورک ASP.NET Core MVC/Razor، بررسی سلامت، هدرهای امنیتی و PWA
+├── Grand.Api/           # لایه API بر پایه OData/REST با هندلرهای CQRS و Swagger
+├── Grand.Web/           # اپلیکیشن وب اصلی (فروشگاه، پنل مدیریت، Dockerfile و فایل‌های استاتیک)
+├── Plugins/             # افزونه‌های ماژولار (پرداخت، ارسال، مالیات، احراز هویت، نرخ ارز، ویجت‌ها)
+├── Dockerfile           # فایل Docker ساخت پروژه در ریشه
+└── GrandNode.sln        # فایل Solution
 ```
-Optional: Create the service file, to automatically restart your application.
+
+</div>
+
+### پشته فناوری
+
+| لایه | فناوری‌ها |
+| --- | --- |
+| زمان اجرا و زبان | C#، `.NET Core 3.1` (`netcoreapp3.1`)، ASP.NET Core |
+| پایگاه داده و کش | MongoDB (`MongoDB.Driver` 2.30.0)، Redis (`StackExchange.Redis`) |
+| API و پیام‌رسانی | OData 7.5، Swashbuckle/Swagger 5.6، MediatR 9.0، احراز هویت JWT |
+| نگاشت و اعتبارسنجی | AutoMapper 10.1، FluentValidation 9.3، DotLiquid 2.3 |
+| سرویس‌ها و رسانه | MailKit، SkiaSharp، NPOI، Wkhtmltopdf.NetCore، MaxMind.GeoIP2، AWS S3، Azure Blob Storage |
+| فرانت‌اند | Razor Views (HTML)، CSS / Less، JavaScript |
+| مشاهده‌پذیری و وب | Serilog، MiniProfiler، WebMarkupMin، HealthChecks.MongoDb، SecurityHeaders، PWA |
+| کانتینرسازی | Docker |
+
+> **نکته:** تمام فایل‌های `.csproj` بررسی‌شده نسخه `netcoreapp3.1` را هدف می‌گیرند که یک نسخه منقضی‌شده (EOL) از `.NET Core` است و از نسخه اصلی GrandNode حفظ شده است.
+
+### پیش‌نیازها و شروع به کار
+
+#### پیش‌نیازها
+
+- [SDK نسخه .NET Core 3.1](https://dotnet.microsoft.com/download/dotnet/3.1)
+- [MongoDB نسخه 4.0 یا بالاتر](https://www.mongodb.com/)
+- اختیاری: [Docker](https://www.docker.com/)
+
+#### روش اول: اجرا به صورت محلی با .NET CLI
+
+<div dir="ltr">
+
+```bash
+git clone https://github.com/sadranosaurusrex/GrandNode.git
+cd GrandNode
+
+# بازیابی پکیج‌های Solution
+dotnet restore GrandNode.sln
+
+# بیلد افزونه‌های مورد نیاز و اجرای پروژه وب
+dotnet run --project Grand.Web
 ```
-sudo vi /etc/systemd/system/grandnode.service
+
+</div>
+
+در ویندوز می‌توانید فایل `GrandNode.sln` را در Visual Studio 2019+ باز کرده، پروژه‌های `Plugins` را بیلد و سپس `Grand.Web` را اجرا کنید.
+
+#### روش دوم: اجرا با Docker
+
+برای ساخت و اجرای محلی `Grand.Web` با استفاده از `Grand.Web/Dockerfile` در کنار کانتینر MongoDB:
+
+<div dir="ltr">
+
+```bash
+# راه‌اندازی MongoDB
+docker run -d -p 127.0.0.1:27017:27017 --name mongodb mongo
+
+# ساخت ایمیج Grand.Web
+docker build -f Grand.Web/Dockerfile -t grandnode-local .
+
+# اجرای Grand.Web متصل به MongoDB
+docker run -d -p 8080:80 --name grandnode --link mongodb:mongo grandnode-local
 ```
-Paste the following content, and save changes:
-```
-[Unit]
-Description=GrandNode
 
-[Service]
-WorkingDirectory=/var/webapps/grandnode
-ExecStart=/usr/bin/dotnet /var/webapps/grandnode/Grand.Web.dll
-Restart=always
-RestartSec=10
-SyslogIdentifier=dotnet-grandnode
-User=www-data
-Environment=ASPNETCORE_ENVIRONMENT=Production
+</div>
 
-[Install]
-WantedBy=multi-user.target
-```
-Enable the service and restart the GrandNode
-```
-sudo systemctl enable grandnode.service
-sudo systemctl start grandnode.service
-``` 
-Feel free to visit our [detailed guide about GrandNode installation.](https://grandnode.com/how-to-install-grandnode-on-linux-ubuntu-1604/?utm_source=github&utm_medium=link&utm_campaign=readme)
+برای استفاده از ایمیج‌های آماده پروژه اصلی، می‌توانید به مستندات رسمی GrandNode (`grandnode/grandnode:<version>` یا `grandnode/develop`) مراجعه کنید.
 
-Install GrandNode with one click on [DigitalOcean](https://marketplace.digitalocean.com/apps/grandnode)
+### اعتبار و مجوز
 
+- **پروژه اصلی:** [GrandNode](https://github.com/grandnode/grandnode) — حق نشر © UNIT-SOFT Sp. z o.o. ([grandnode.com](https://grandnode.com/)).
+- **مجوز:** تحت مجوز **GNU General Public License v3.0 (GPL-3.0)** منطبق با مخزن اصلی GrandNode (تشخیص‌دهنده خودکار گیت‌هاب مقدار `NOASSERTION` را نمایش می‌دهد). متن مجوز در [مخزن اصلی GrandNode](https://github.com/grandnode/grandnode/blob/develop/LICENSE) قابل مشاهده است.
 
-### Online demo 
-#### Frontend #### 
-[https://demo.grandnode.com/](https://demo.grandnode.com/?utm_source=github&utm_medium=link&utm_campaign=readme)
+</div>
 
-#### Backend #### 
-[https://demo.grandnode.com/admin](https://demo.grandnode.com/admin/?utm_source=github&utm_medium=link&utm_campaign=readme) 
+---
 
-
-Demo is restoring once per day to the original state. 
-
-Access to the admin panel:
-
-Admin email: admin@yourstore.com 
-
-Admin password: 123456
-
-
-## Awesome projects
-
-[![Awesome projects](https://grandnode.com/content/images/uploaded/Blog/awesomeprojectsgit1.JPG)](https://grandnode.com/showcase/?utm_source=github&utm_medium=link&utm_campaign=readme)
-
-Check the [GrandNode Live Projects](https://grandnode.com/showcase/?utm_source=github&utm_medium=link&utm_campaign=readme).
-
-Have you done something great with GrandNode? Let us know and get listed!
-
-
-## Roadmap
-
-We have a clear vision in which direction we would like to develop GrandNode. Ready roadmaps with milestones for future versions of GrandNode can be found in the [projects tab](https://github.com/grandnode/grandnode/projects).
-
-## Contributing
-
-GrandNode is and always will be free and open-source.
-
-You can support the project in many several ways:
-- Contribute
-- Evangelize - Maybe drop some blog post, tweet, or LinkedIn publication? Mention us with #GrandNode. 
-- Become a partner - We have a special solution partner program for developers and agencies. Join us and you will receive all our paid themes and 10 premium plugins of your choice. [Check how to become a GrandNode partner.](https://grandnode.com/partnershipprogram/?utm_source=github&utm_medium=link&utm_campaign=readme)
-
-:star: Star us on GitHub - it's the first step to become a GrandNode supporter! GrandNode is an open source online shopping solution, each developer is welcome and encouraged to contribute with their own improvements and enhancements.
-
-GrandNode is mostly written in ASP.NET. Other languages used in the project are HTML, CSS, JavaScript, MongoDB. To start with us, you should do this few steps: 
-
-1. Create your own GitHub account. 
-
-2. Fork the GrandNode to your GitHub account
-
-3. Clone the forked project to your local machine
-
-4. After that, create a branch for your own changes
-
-5. Change the files. 6. Push your changes from local machine to your fork in your GitHub account 
-
-7. It's time to create a pull request for your changes on the GrandNode project. If you don't know how to do it, you can read more about pull request [here](https://help.github.com/articles/about-pull-requests/) 
-
-8. Wait for the information. One of our developers will comment your changes and approve it or will suggest some
-improvements in your code. 
-
-And that's all, you are GrandNode official contributor! [Coding standards and guides](https://docs.grandnode.com/developer-guides)
-
-
-## License
-
-Distributed under the GNU General Public License v3.0. It's available [here](https://github.com/grandnode/grandnode/blob/develop/LICENSE)
+<p align="center">
+  Maintained as a learning workspace by <a href="https://github.com/sadranosaurusrex">@sadranosaurusrex</a>
+</p>
